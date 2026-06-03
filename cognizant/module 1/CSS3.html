@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Community Event Portal</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS -->
+    <style>
+
+        /* =========================
+           Universal Selector Reset
+        ========================== */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        /* =========================
+           Body Styling
+        ========================== */
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f2f7ff url('https://picsum.photos/1600/900?blur=2') no-repeat center center/cover;
+            color:#222;
+            line-height:1.7;
+        }
+
+        /* =========================
+           Header Styles
+        ========================== */
+        #mainHeader{
+            background:linear-gradient(to right,#003366,#0077cc);
+            color:white;
+            padding:30px;
+            text-align:center;
+        }
+
+        #mainHeader h1{
+            font-size:3vw;
+            letter-spacing:2px;
+            text-transform:uppercase;
+        }
+
+        /* Inline style requirement heading */
+        .inlineHeading{
+            margin-top:10px;
+        }
+
+        /* =========================
+           Navigation Styles
+        ========================== */
+        nav{
+            background:rgba(0,0,0,0.8);
+            padding:15px;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav ul{
+            list-style-type:none;
+            list-style-position:inside;
+            display:flex;
+            justify-content:center;
+            gap:20px;
+        }
+
+        nav ul li{
+            padding:5px 10px;
+            margin:5px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:yellow;
+        }
+
+        nav a:active{
+            color:red;
+        }
+
+        nav a:visited{
+            color:#ddd;
+        }
+
+        /* =========================
+           Section Styling
+        ========================== */
+        section{
+            padding:40px 5vw;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            background:linear-gradient(to right,#0077cc,#00c6ff);
+            color:white;
+            padding:10px;
+            border-radius:8px;
+        }
+
+        /* =========================
+           Welcome Banner
+        ========================== */
+        #welcomeBanner{
+            background:rgba(0,119,255,0.8);
+            color:white;
+            padding:25px;
+            border-radius:10px;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .highlight{
+            background:yellow;
+            padding:3px 8px;
+            font-weight:bold;
+            border-radius:5px;
+        }
+
+        /* =========================
+           Event Cards
+        ========================== */
+        .eventContainer{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .eventCard{
+            background:white;
+            border:2px solid #ddd;
+            padding:20px;
+            margin:10px;
+            border-radius:10px;
+            outline:2px solid transparent;
+            transition:0.3s;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .eventCard:hover{
+            transform:translateY(-5px);
+        }
+
+        /* Group Selector */
+        h3,p{
+            margin-bottom:10px;
+        }
+
+        .eventCard img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:10px;
+            border:4px solid #0077cc;
+            transition:0.3s;
+        }
+
+        /* =========================
+           Table Styling
+        ========================== */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:30px;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ccc;
+            padding:15px;
+            text-align:center;
+        }
+
+        th{
+            background:#003366;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f0f8ff;
+        }
+
+        /* =========================
+           Form Styling
+        ========================== */
+        form{
+            background:rgba(255,255,255,0.95);
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        form label{
+            font-weight:600;
+        }
+
+        form input,
+        form select,
+        form textarea{
+            width:100%;
+            padding:12px;
+            margin:10px 0 20px;
+            border:1px solid #aaa;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus{
+            outline:3px solid #00aaff;
+        }
+
+        button{
+            background:#0077cc;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:5px;
+            cursor:pointer;
+            margin-right:10px;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#003366;
+        }
+
+        /* =========================
+           Multi Column Layout
+        ========================== */
+        .newsArticle{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            column-count:2;
+            column-gap:30px;
+            column-rule:1px solid gray;
+            text-align:justify;
+        }
+
+        /* =========================
+           Visibility Demo
+        ========================== */
+        .hiddenBox{
+            visibility:hidden;
+        }
+
+        .noneBox{
+            display:none;
+        }
+
+        /* =========================
+           Footer Styling
+        ========================== */
+        footer{
+            background:#003366;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:30px;
+        }
+
+        /* =========================
+           Responsive Design
+        ========================== */
+        @media screen and (max-width:768px){
+
+            nav ul{
+                flex-direction:column;
+                align-items:center;
+            }
+
+            #mainHeader h1{
+                font-size:7vw;
+            }
+
+            .eventCard img{
+                height:180px;
+            }
+
+            body{
+                font-size:14px;
+            }
+
+            .newsArticle{
+                column-count:1;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         Header Section
+    ========================== -->
+    <header id="mainHeader">
+
+        <h1>Local Community Event Portal</h1>
+
+        <!-- Inline Style Example -->
+        <h3 class="inlineHeading" style="color:red;">
+            Community Activities & Events
+        </h3>
+
+    </header>
+
+    <!-- =========================
+         Navigation Section
+    ========================== -->
+    <nav>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="help.html" target="_blank">Help</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- =========================
+         Home Section
+    ========================== -->
+    <section id="home">
+
+        <div id="welcomeBanner">
+
+            <h2>Welcome Residents!</h2>
+
+            <p>
+                Enjoy our
+                <span style="color:red;font-weight:bold;">
+                    Special Summer Offer
+                </span>
+                and register today.
+            </p>
+
+            <p class="highlight">
+                Early registration gives free community goodies!
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Events Section
+    ========================== -->
+    <section id="events">
+
+        <h2>Upcoming Events</h2>
+
+        <div class="eventContainer">
+
+            <div class="eventCard">
+
+                <img src="https://picsum.photos/400/300?1"
+                     alt="Music Event"
+                     title="Music Event"
+                     ondblclick="enlargeImage(this)">
+
+                <h3>Music Festival</h3>
+
+                <p>
+                    Join live performances and cultural celebrations.
+                </p>
+
+            </div>
+
+            <div class="eventCard">
+
+                <img src="https://picsum.photos/400/300?2"
+                     alt="Food Festival"
+                     title="Food Festival"
+                     ondblclick="enlargeImage(this)">
+
+                <h3>Food Carnival</h3>
+
+                <p>
+                    Explore local cuisines and street food experiences.
+                </p>
+
+            </div>
+
+            <div class="eventCard">
+
+                <img src="https://picsum.photos/400/300?3"
+                     alt="Sports Event"
+                     title="Sports Event"
+                     ondblclick="enlargeImage(this)">
+
+                <h3>Sports Meet</h3>
+
+                <p>
+                    Participate in community sports competitions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Gallery Table Section
+    ========================== -->
+    <section id="gallery">
+
+        <h2>Community Gallery</h2>
+
+        <table>
+
+            <tr>
+                <th>Event</th>
+                <th>Image</th>
+                <th>Description</th>
+            </tr>
+
+            <tr>
+                <td>Art Show</td>
+
+                <td>
+                    <img src="https://picsum.photos/200/150?4"
+                         width="200"
+                         alt="Art Show">
+                </td>
+
+                <td>Creative community art exhibitions.</td>
+            </tr>
+
+            <tr>
+                <td>Dance Night</td>
+
+                <td>
+                    <img src="https://picsum.photos/200/150?5"
+                         width="200"
+                         alt="Dance Night">
+                </td>
+
+                <td>Energetic dance and music performances.</td>
+            </tr>
+
+            <tr>
+                <td>Book Fair</td>
+
+                <td>
+                    <img src="https://picsum.photos/200/150?6"
+                         width="200"
+                         alt="Book Fair">
+                </td>
+
+                <td>Educational books and learning activities.</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <!-- =========================
+         Registration Form
+    ========================== -->
+    <section id="register">
+
+        <h2>Event Registration</h2>
+
+        <form id="eventForm">
+
+            <label>Full Name</label>
+
+            <input type="text"
+                   placeholder="Enter your name"
+                   required
+                   autofocus>
+
+            <label>Email Address</label>
+
+            <input type="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Phone Number</label>
+
+            <input type="text"
+                   id="phone"
+                   placeholder="Enter 10-digit phone number"
+                   onblur="validatePhone()">
+
+            <label>Event Date</label>
+
+            <input type="date" required>
+
+            <label>Select Event Type</label>
+
+            <select id="eventType"
+                    onchange="showFee()">
+
+                <option value="">-- Select Event --</option>
+                <option value="Music">Music Festival</option>
+                <option value="Food">Food Carnival</option>
+                <option value="Sports">Sports Meet</option>
+
+            </select>
+
+            <p id="feeDisplay"></p>
+
+            <label>Feedback / Message</label>
+
+            <textarea id="feedback"
+                      rows="5"
+                      placeholder="Enter your feedback"
+                      onkeyup="countCharacters()"></textarea>
+
+            <p id="charCount">Characters: 0</p>
+
+            <button type="submit" onclick="showConfirmation()">
+                Submit
+            </button>
+
+            <button type="button" onclick="clearPreferences()">
+                Clear Preferences
+            </button>
+
+            <br><br>
+
+            <output id="confirmationOutput"></output>
+
+        </form>
+
+    </section>
+
+    <!-- =========================
+         Video Section
+    ========================== -->
+    <section>
+
+        <h2>Promo Video</h2>
+
+        <video width="100%"
+               controls
+               oncanplay="videoReady()">
+
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4"
+                    type="video/mp4">
+
+        </video>
+
+        <p id="videoMessage"></p>
+
+    </section>
+
+    <!-- =========================
+         Geolocation Section
+    ========================== -->
+    <section>
+
+        <h2>Find Nearby Events</h2>
+
+        <button onclick="findLocation()">
+            Find Nearby Events
+        </button>
+
+        <p id="locationOutput"></p>
+
+    </section>
+
+    <!-- =========================
+         Multi Column News Section
+    ========================== -->
+    <section id="news">
+
+        <h2>Community Bulletin</h2>
+
+        <div class="newsArticle">
+
+            The city council has launched several new initiatives to improve
+            community participation and engagement. Residents are encouraged
+            to participate in local activities including environmental drives,
+            health awareness programs, sports competitions, and cultural
+            festivals. New community halls and libraries are also being
+            developed to support educational and recreational activities.
+
+            This year’s community festival is expected to welcome thousands
+            of participants from surrounding areas. The event will include
+            live performances, food exhibitions, educational workshops,
+            and volunteer activities. Citizens can now register online
+            through the Local Community Event Portal for a smoother
+            and faster experience.
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         Contact Section
+    ========================== -->
+    <section id="contact">
+
+        <h2>Contact Information</h2>
+
+        <p>Email: communityportal@gmail.com</p>
+
+        <p>Phone: +91 9876543210</p>
+
+        <p>Address: Community Hall, City Center</p>
+
+    </section>
+
+    <!-- =========================
+         Footer Section
+    ========================== -->
+    <footer>
+
+        <p>
+            © 2026 Local Community Event Portal | All Rights Reserved
+        </p>
+
+    </footer>
+
+    <!-- =========================
+         JavaScript Section
+    ========================== -->
+    <script>
+
+        console.log("Portal Loaded Successfully");
+
+        // =========================
+        // Phone Validation
+        // =========================
+        function validatePhone(){
+
+            let phone =
+                document.getElementById("phone").value;
+
+            let pattern = /^[0-9]{10}$/;
+
+            if(!pattern.test(phone)){
+                alert("Please enter a valid 10-digit phone number");
+            }
+        }
+
+        // =========================
+        // Event Fee Display
+        // =========================
+        function showFee(){
+
+            let selected =
+                document.getElementById("eventType").value;
+
+            let feeText = "";
+
+            if(selected === "Music"){
+                feeText = "Event Fee: ₹500";
+            }
+
+            else if(selected === "Food"){
+                feeText = "Event Fee: ₹300";
+            }
+
+            else if(selected === "Sports"){
+                feeText = "Event Fee: ₹400";
+            }
+
+            document.getElementById("feeDisplay")
+            .innerHTML = feeText;
+
+            localStorage.setItem(
+                "preferredEvent",
+                selected
+            );
+        }
+
+        // =========================
+        // Registration Confirmation
+        // =========================
+        function showConfirmation(){
+
+            document.getElementById(
+                "confirmationOutput"
+            ).innerHTML =
+            "Registration submitted successfully!";
+        }
+
+        // =========================
+        // Image Double Click Zoom
+        // =========================
+        function enlargeImage(img){
+
+            if(img.style.transform === "scale(1.4)"){
+                img.style.transform = "scale(1)";
+            }
+
+            else{
+                img.style.transform = "scale(1.4)";
+            }
+        }
+
+        // =========================
+        // Character Counter
+        // =========================
+        function countCharacters(){
+
+            let text =
+                document.getElementById("feedback").value;
+
+            document.getElementById("charCount")
+            .innerHTML =
+            "Characters: " + text.length;
+        }
+
+        // =========================
+        // Video Ready Event
+        // =========================
+        function videoReady(){
+
+            document.getElementById("videoMessage")
+            .innerHTML =
+            "Video ready to play";
+        }
+
+        // =========================
+        // Geolocation
+        // =========================
+        function findLocation(){
+
+            let output =
+                document.getElementById("locationOutput");
+
+            if(navigator.geolocation){
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function(position){
+
+                        output.innerHTML =
+                            "Latitude: " +
+                            position.coords.latitude +
+                            "<br>Longitude: " +
+                            position.coords.longitude;
+                    },
+
+                    function(error){
+
+                        switch(error.code){
+
+                            case error.PERMISSION_DENIED:
+                                output.innerHTML =
+                                "Permission denied";
+                                break;
+
+                            case error.TIMEOUT:
+                                output.innerHTML =
+                                "Request timeout";
+                                break;
+
+                            default:
+                                output.innerHTML =
+                                "Location unavailable";
+                        }
+                    },
+
+                    {
+                        enableHighAccuracy:true,
+                        timeout:5000
+                    }
+
+                );
+            }
+
+            else{
+                output.innerHTML =
+                "Geolocation not supported";
+            }
+        }
+
+        // =========================
+        // Retrieve Local Storage
+        // =========================
+        window.onload = function(){
+
+            let savedEvent =
+                localStorage.getItem("preferredEvent");
+
+            if(savedEvent){
+
+                document.getElementById(
+                    "eventType"
+                ).value = savedEvent;
+
+                showFee();
+            }
+        }
+
+        // =========================
+        // Clear Preferences
+        // =========================
+        function clearPreferences(){
+
+            localStorage.clear();
+            sessionStorage.clear();
+
+            alert("Preferences Cleared");
+        }
+
+        // =========================
+        // Before Unload Warning
+        // =========================
+        window.onbeforeunload = function(){
+
+            return "Are you sure you want to leave?";
+        }
+
+    </script>
+
+</body>
+</html>
